@@ -1,0 +1,193 @@
+.index-page {
+  padding: 30rpx;
+  background: #f8faf9; // 稍微带一点点暖绿的底色，更显质感
+  min-height: 100vh;
+  box-sizing: border-box;
+
+  .header {
+    margin-bottom: 30rpx;
+    padding-left: 10rpx; // 保持微小的呼吸感
+    
+    .welcome {
+      font-size: 28rpx;
+      font-weight: normal;
+      color: #99a2a5; // 调淡问候语颜色
+      display: block;
+      margin-bottom: 12rpx;
+    }
+    .credit-tip {
+      font-size: 40rpx;
+      font-weight: bold;
+      color: #1a222c; // 深邃且高级的黑灰色
+    }
+  }
+
+  .credit-card {
+    background: #fff;
+    border-radius: 32rpx; // 圆角更圆润，符合大厂UI规范
+    padding: 50rpx 30rpx 40rpx;
+    text-align: center;
+    margin-bottom: 30rpx;
+    box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.03); // 阴影更细腻
+
+    .credit-circle {
+      position: relative;
+      width: 300rpx;
+      height: 300rpx;
+      margin: 0 auto 40rpx;
+
+      .credit-score {
+        font-size: 90rpx; // 分数加大，突出核心数据
+        font-weight: bold;
+        color: #1e293b;
+        position: absolute;
+        top: 48%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        z-index: 2;
+      }
+
+      .credit-level {
+        font-size: 24rpx;
+        color: #10b981; // 变成深绿字
+        background: #e2f7eb; // 浅绿底，呼应图片
+        padding: 6rpx 24rpx;
+        border-radius: 30rpx;
+        position: absolute;
+        bottom: 50rpx;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 2;
+        font-weight: bold;
+      }
+
+      .circle-bg {
+        width: 100%;
+        height: 100%;
+        border-radius: 50%;
+        // 调整了起始角度和渐变，模拟仪表盘的感觉
+        background: conic-gradient(from 210deg, #10b981 0deg, #10b981 260deg, #f1f3f5 260deg);
+        position: relative;
+        transform: rotate(-130deg); // 旋转让缺口留在底部
+
+        &::after {
+          content: '';
+          position: absolute;
+          width: 260rpx; // 环的粗细微调
+          height: 260rpx;
+          border-radius: 50%;
+          background: #fff;
+          top: 50%;
+          left: 50%;
+          transform: translate(-50%, -50%);
+        }
+        
+        &::before {
+          content: '农信分';
+          position: absolute;
+          font-size: 26rpx;
+          color: #94a3b8;
+          top: 60%;
+          left: 70%;
+          transform: translateX(-50%) rotate(130deg); // 把字转回来
+          z-index: 2;
+        }
+      }
+    }
+
+    .credit-rank {
+      font-size: 28rpx;
+      color: #4b5563;
+      background: #f4fbf7; // 调整为偏绿的底色，与图片一致
+      padding: 16rpx 20rpx;
+      border-radius: 16rpx;
+      margin: 0 10rpx;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      
+      // 在这里用 CSS 模拟一个绿色的盾牌小图标
+      &::before {
+        margin-right: 10rpx;
+        font-size: 32rpx;
+      }
+
+      span {
+        color: #10b981;
+        font-weight: bold;
+        font-size: 32rpx;
+        margin: 0 4rpx;
+      }
+    }
+  }
+
+  .func-list {
+    display: flex;
+    flex-direction: column;
+    gap: 20rpx; // 间距调大，减少拥挤感
+
+    .func-item {
+      width: 100%;
+      background: #fff;
+      border-radius: 24rpx;
+      padding: 30rpx;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 2rpx 10rpx rgba(0, 0, 0, 0.01);
+
+      .func-left {
+        display: flex;
+        align-items: center;
+        flex: 1;
+      }
+
+      .func-icon {
+        width: 100rpx; // 关键修改：从150rpx缩小到100rpx，视觉更精致
+        height: 100rpx;
+        margin-right: 24rpx;
+        border-radius: 20rpx;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        &.shield { background: #eff6ff; } // 浅蓝
+        &.loan { background: #ecfdf5; }   // 浅绿
+        &.repayment { background: #fff7ed; } // 浅橙
+
+        img {
+          width: 48rpx;
+          height: 48rpx;
+        }
+      }
+
+      .func-text {
+        flex: 1;
+      }
+
+      .func-title {
+        font-size: 32rpx;
+        font-weight: bold;
+        display: block;
+        margin-bottom: 8rpx;
+        color: #1f2937;
+      }
+
+      .func-desc {
+        font-size: 24rpx;
+        color: #9ca3af;
+      }
+
+      // 关键修改：把原来的content:'>'改成了纯CSS画出的右箭头，保证居中且精致
+      .func-arrow {
+        width: 14rpx;
+        height: 14rpx;
+        border-top: 4rpx solid #d1d5db;
+        border-right: 4rpx solid #d1d5db;
+        transform: rotate(45deg);
+        margin-left: 20rpx;
+      }
+    }
+  }
+}

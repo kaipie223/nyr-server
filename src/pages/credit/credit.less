@@ -1,0 +1,143 @@
+// src/pages/credit/credit.less
+// 背景图方案：1:1还原设计图样式
+.credit-page {
+    padding: 30rpx;
+    background: #f8f8f8;
+    min-height: 100vh;
+    box-sizing: border-box;
+  
+    .page-title {
+      font-size: 36rpx;
+      font-weight: 700;
+      color: #333;
+      margin-bottom: 10rpx;
+      display: block;
+    }
+  
+    .page-desc {
+      font-size: 26rpx;
+      color: #999;
+      margin-bottom: 30rpx;
+      display: block;
+    }
+  
+    // 趋势图卡片（完全匹配设计图）
+    .trend-card {
+      background: #fff;
+      border-radius: 16rpx;
+      padding: 20rpx 20rpx 10rpx;
+      margin-bottom: 30rpx;
+      box-shadow: 0 1rpx 8rpx rgba(0,0,0,0.05);
+  
+      // 趋势图（宽度100%，高度自适应，不变形）
+      .trend-image {
+        width: 100%;
+        border-radius: 12rpx;
+        margin-bottom: 15rpx;
+      }
+  
+      // 本月提升提示（和设计图像素级匹配）
+      .score-rise {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: rgba(46, 204, 113, 0.1);
+        border-radius: 8rpx;
+        padding: 10rpx 0;
+        margin: 0 10rpx 10rpx;
+  
+        .score-text {
+          font-size: 28rpx;
+          color: #2ECC71;
+          margin-right: 15rpx;
+          font-weight: 500;
+        }
+  
+        .detail-btn {
+          font-size: 24rpx;
+          color: #007AFF;
+          text-decoration: underline;
+          text-underline-offset: 4rpx;
+        }
+      }
+    }
+  
+    // 提分建议卡片（优化细节）
+    .tips-card {
+      background: #fff;
+      border-radius: 16rpx;
+      padding: 30rpx;
+      box-shadow: 0 1rpx 8rpx rgba(0,0,0,0.05);
+  
+      .tips-title {
+        font-size: 32rpx;
+        font-weight: 600;
+        color: #333;
+        margin-bottom: 25rpx;
+        display: block;
+        position: relative;
+        padding-left: 12rpx;
+  
+        &::before {
+          content: '';
+          position: absolute;
+          left: 0;
+          top: 50%;
+          transform: translateY(-50%);
+          width: 4rpx;
+          height: 24rpx;
+          background: #FF9500;
+          border-radius: 2rpx;
+        }
+      }
+  
+      .tips-item {
+        display: flex;
+        align-items: flex-start;
+        margin-bottom: 25rpx;
+  
+        .tips-icon {
+          width: 36rpx;
+          height: 36rpx;
+          background: #2ECC71;
+          border-radius: 50%;
+          margin-right: 18rpx;
+          flex-shrink: 0;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          margin-top: 4rpx;
+  
+          &::after {
+            content: '✓';
+            color: #fff;
+            font-size: 20rpx;
+            font-weight: bold;
+          }
+        }
+  
+        .tips-content {
+          flex: 1;
+  
+          .tips-heading {
+            font-size: 28rpx;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 8rpx;
+            display: block;
+          }
+  
+          .tips-desc {
+            font-size: 24rpx;
+            color: #666;
+            line-height: 1.5;
+            display: block;
+          }
+        }
+      }
+  
+      .tips-item:last-child {
+        margin-bottom: 0;
+      }
+    }
+  }
