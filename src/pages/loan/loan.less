@@ -1,0 +1,226 @@
+.loan-page {
+  padding: 30rpx;
+  background: #f8faf9;
+  min-height: 100vh;
+  box-sizing: border-box;
+
+  // 搜索框
+  .search-bar {
+    background: #fff;
+    border-radius: 40rpx;
+    padding: 20rpx 30rpx;
+    display: flex;
+    align-items: center;
+    margin-bottom: 30rpx;
+    box-shadow: 0 2rpx 10rpx rgba(0,0,0,0.05);
+
+    .search-input {
+      flex: 1;
+      font-size: 28rpx;
+      color: #333;
+    }
+
+    .clear-btn {
+      color: #999;
+      font-size: 28rpx;
+      padding: 10rpx;
+    }
+  }
+
+  // 搜索结果
+  .search-result {
+    .section-title {
+      font-size: 32rpx;
+      font-weight: 600;
+      color: #333;
+      margin-bottom: 20rpx;
+      display: block;
+    }
+
+    .project-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20rpx;
+      margin-bottom: 40rpx;
+    }
+
+    .product-mini-list {
+      display: flex;
+      flex-direction: column;
+      gap: 20rpx;
+    }
+
+    .product-mini-item {
+      background: #fff;
+      border-radius: 16rpx;
+      padding: 24rpx;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+
+      .product-mini-name {
+        font-size: 28rpx;
+        font-weight: 600;
+        color: #333;
+      }
+
+      .product-mini-bank {
+        font-size: 24rpx;
+        color: #999;
+      }
+    }
+  }
+
+  // 区块
+  .section {
+    margin-bottom: 40rpx;
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20rpx;
+    }
+
+    .section-title {
+      font-size: 32rpx;
+      font-weight: 600;
+      color: #333;
+      margin-bottom: 20rpx;
+      display: block;
+    }
+
+    .more-btn {
+      font-size: 26rpx;
+      color: #2ECC71;
+    }
+  }
+
+  // 项目标签
+  .project-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20rpx;
+
+    .project-tag {
+      background: #fff;
+      border-radius: 12rpx;
+      padding: 20rpx 28rpx;
+      display: flex;
+      align-items: center;
+      gap: 12rpx;
+      box-shadow: 0 2rpx 8rpx rgba(0,0,0,0.03);
+
+      .project-name {
+        font-size: 26rpx;
+        color: #333;
+        font-weight: 500;
+      }
+
+      .project-tag-text {
+        font-size: 20rpx;
+        color: #10b981;
+        background: #e2f7eb;
+        padding: 4rpx 12rpx;
+        border-radius: 20rpx;
+      }
+    }
+  }
+
+  // 产品卡片
+  .product-card {
+    background: #fff;
+    border-radius: 20rpx;
+    padding: 28rpx;
+    margin-bottom: 24rpx;
+    box-shadow: 0 2rpx 12rpx rgba(0,0,0,0.05);
+
+    .product-header {
+      display: flex;
+      align-items: flex-start;
+      margin-bottom: 24rpx;
+
+      .product-icon {
+        width: 80rpx;
+        height: 80rpx;
+        background: linear-gradient(135deg, #10b981, #059669);
+        border-radius: 16rpx;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-right: 20rpx;
+
+        .icon-text {
+          color: #fff;
+          font-size: 24rpx;
+          font-weight: bold;
+        }
+      }
+
+      .product-info {
+        flex: 1;
+
+        .product-name-row {
+          display: flex;
+          align-items: center;
+          gap: 16rpx;
+          margin-bottom: 8rpx;
+        }
+
+        .product-name {
+          font-size: 32rpx;
+          font-weight: bold;
+          color: #1f2937;
+        }
+
+        .product-tag {
+          padding: 6rpx 16rpx;
+          border-radius: 20rpx;
+          font-size: 20rpx;
+
+          .tag-text {
+            font-weight: 500;
+          }
+        }
+
+        .product-bank {
+          font-size: 24rpx;
+          color: #6b7280;
+        }
+      }
+    }
+
+    .product-stats {
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      background: #f9fafb;
+      border-radius: 12rpx;
+      padding: 24rpx 0;
+
+      .stat-item {
+        text-align: center;
+        flex: 1;
+
+        .stat-value {
+          font-size: 32rpx;
+          font-weight: bold;
+          color: #10b981;
+          display: block;
+          margin-bottom: 8rpx;
+        }
+
+        .stat-label {
+          font-size: 22rpx;
+          color: #9ca3af;
+        }
+      }
+
+      .stat-divider {
+        width: 1rpx;
+        height: 60rpx;
+        background: #e5e7eb;
+      }
+    }
+  }
+}

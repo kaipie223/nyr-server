@@ -1,0 +1,500 @@
+.repay-detail-page {
+  min-height: 100vh;
+  background: #f8faf9;
+  padding-bottom: 40rpx;
+}
+
+// 贷款信息卡片
+.loan-info-card {
+  background: linear-gradient(135deg, #10b981, #059669);
+  padding: 40rpx 30rpx;
+  color: #fff;
+
+  .loan-header {
+    margin-bottom: 30rpx;
+
+    .loan-name {
+      font-size: 36rpx;
+      font-weight: bold;
+      display: block;
+      margin-bottom: 8rpx;
+    }
+
+    .loan-bank {
+      font-size: 26rpx;
+      opacity: 0.9;
+    }
+  }
+
+  .loan-stats {
+    background: rgba(255,255,255,0.15);
+    border-radius: 16rpx;
+    padding: 30rpx;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+
+    .stat-item {
+      text-align: center;
+      flex: 1;
+
+      .stat-label {
+        font-size: 22rpx;
+        opacity: 0.8;
+        display: block;
+        margin-bottom: 8rpx;
+      }
+
+      .stat-value {
+        font-size: 32rpx;
+        font-weight: bold;
+
+        &.highlight {
+          color: #fef08a;
+        }
+      }
+    }
+
+    .stat-divider {
+      width: 1rpx;
+      height: 50rpx;
+      background: rgba(255,255,255,0.3);
+    }
+  }
+}
+
+// 下期还款卡片
+.next-pay-card {
+  background: #fff;
+  margin: 24rpx;
+  border-radius: 20rpx;
+  padding: 30rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0,0,0,0.05);
+
+  .next-pay-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20rpx;
+
+    .next-pay-title {
+      font-size: 30rpx;
+      font-weight: 600;
+      color: #1f2937;
+    }
+
+    .next-pay-date {
+      font-size: 24rpx;
+      color: #6b7280;
+    }
+  }
+
+  .next-pay-amount {
+    text-align: center;
+    margin-bottom: 10rpx;
+
+    .amount-symbol {
+      font-size: 36rpx;
+      color: #10b981;
+      font-weight: bold;
+    }
+
+    .amount-value {
+      font-size: 72rpx;
+      font-weight: bold;
+      color: #10b981;
+    }
+  }
+
+  .next-pay-desc {
+    text-align: center;
+    font-size: 24rpx;
+    color: #9ca3af;
+    margin-bottom: 30rpx;
+    display: block;
+  }
+
+  .pay-actions {
+    display: flex;
+    gap: 20rpx;
+
+    .pay-btn {
+      flex: 2;
+      height: 88rpx;
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: #fff;
+      font-size: 32rpx;
+      font-weight: bold;
+      border-radius: 44rpx;
+      border: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      &::after {
+        border: none;
+      }
+    }
+
+    .delay-btn {
+      flex: 1;
+      height: 88rpx;
+      background: #f3f4f6;
+      color: #4b5563;
+      font-size: 28rpx;
+      border-radius: 44rpx;
+      border: none;
+
+      &::after {
+        border: none;
+      }
+    }
+  }
+}
+
+// 还款计划卡片
+.plan-card {
+  background: #fff;
+  margin: 0 24rpx 24rpx;
+  border-radius: 20rpx;
+  padding: 30rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0,0,0,0.05);
+
+  .card-title {
+    font-size: 30rpx;
+    font-weight: 600;
+    color: #1f2937;
+    margin-bottom: 30rpx;
+    display: block;
+  }
+
+  .plan-timeline {
+    .timeline-item {
+      display: flex;
+      align-items: center;
+      padding: 16rpx 0;
+      position: relative;
+
+      &.current {
+        .timeline-dot {
+          background: #10b981;
+          box-shadow: 0 0 0 6rpx rgba(16, 185, 129, 0.2);
+        }
+        .timeline-term, .timeline-amount {
+          color: #10b981;
+        }
+      }
+
+      &.done {
+        .timeline-dot {
+          background: #d1d5db;
+        }
+        .timeline-term, .timeline-amount {
+          color: #9ca3af;
+        }
+      }
+
+      .timeline-dot {
+        width: 24rpx;
+        height: 24rpx;
+        border-radius: 50%;
+        background: #e5e7eb;
+        margin-right: 20rpx;
+        flex-shrink: 0;
+      }
+
+      .timeline-content {
+        flex: 1;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+
+        .timeline-term {
+          font-size: 26rpx;
+          color: #374151;
+        }
+
+        .timeline-amount {
+          font-size: 26rpx;
+          color: #374151;
+          font-weight: 500;
+        }
+      }
+
+      &::before {
+        content: '';
+        position: absolute;
+        left: 11rpx;
+        top: 40rpx;
+        width: 2rpx;
+        height: calc(100% - 24rpx);
+        background: #e5e7eb;
+      }
+
+      &:last-child::before {
+        display: none;
+      }
+    }
+  }
+}
+
+// 联系客服
+.service-card {
+  background: #fff;
+  margin: 0 24rpx;
+  border-radius: 20rpx;
+  padding: 30rpx;
+  display: flex;
+  align-items: center;
+  box-shadow: 0 2rpx 12rpx rgba(0,0,0,0.05);
+
+  .service-icon {
+    width: 80rpx;
+    height: 80rpx;
+    background: #eff6ff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 20rpx;
+
+    .service-icon-text {
+      font-size: 36rpx;
+    }
+  }
+
+  .service-info {
+    flex: 1;
+
+    .service-title {
+      font-size: 28rpx;
+      font-weight: 600;
+      color: #1f2937;
+      display: block;
+      margin-bottom: 6rpx;
+    }
+
+    .service-desc {
+      font-size: 24rpx;
+      color: #6b7280;
+    }
+  }
+
+  .service-arrow {
+    font-size: 40rpx;
+    color: #d1d5db;
+  }
+}
+
+// 延期弹窗
+.delay-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1000;
+
+  .modal-mask {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0,0,0,0.5);
+  }
+
+  .modal-content {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: #fff;
+    border-radius: 32rpx 32rpx 0 0;
+    max-height: 85vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .modal-header {
+    padding: 30rpx;
+    border-bottom: 1rpx solid #f3f4f6;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    .modal-title {
+      font-size: 34rpx;
+      font-weight: bold;
+      color: #1f2937;
+    }
+
+    .modal-close {
+      font-size: 48rpx;
+      color: #9ca3af;
+      line-height: 1;
+    }
+  }
+
+  .modal-body {
+    flex: 1;
+    padding: 30rpx;
+    max-height: 60vh;
+  }
+
+  .delay-info {
+    background: #f3f4f6;
+    border-radius: 12rpx;
+    padding: 20rpx;
+    margin-bottom: 30rpx;
+
+    .delay-info-text {
+      font-size: 26rpx;
+      color: #4b5563;
+      display: block;
+      line-height: 1.8;
+    }
+  }
+
+  .form-section {
+    margin-bottom: 30rpx;
+
+    .form-label {
+      font-size: 28rpx;
+      font-weight: 600;
+      color: #1f2937;
+      margin-bottom: 16rpx;
+      display: block;
+    }
+
+    .reason-item {
+      display: flex;
+      align-items: center;
+      padding: 16rpx 0;
+      border-bottom: 1rpx solid #f3f4f6;
+
+      .reason-label {
+        font-size: 28rpx;
+        color: #374151;
+        margin-left: 16rpx;
+      }
+    }
+
+    .reason-input {
+      width: 100%;
+      height: 200rpx;
+      background: #f9fafb;
+      border-radius: 12rpx;
+      padding: 20rpx;
+      font-size: 28rpx;
+      box-sizing: border-box;
+    }
+
+    .char-count {
+      font-size: 22rpx;
+      color: #9ca3af;
+      text-align: right;
+      margin-top: 8rpx;
+    }
+
+    .upload-area {
+      border: 2rpx dashed #d1d5db;
+      border-radius: 12rpx;
+      padding: 40rpx;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+
+      .upload-icon {
+        font-size: 60rpx;
+        color: #9ca3af;
+      }
+
+      .upload-text {
+        font-size: 26rpx;
+        color: #6b7280;
+        margin-top: 10rpx;
+      }
+    }
+
+    .upload-hint {
+      font-size: 22rpx;
+      color: #9ca3af;
+      margin-top: 10rpx;
+    }
+  }
+
+  .policy-section {
+    .policy-check {
+      display: flex;
+      align-items: flex-start;
+
+      .checkbox {
+        width: 36rpx;
+        height: 36rpx;
+        border: 2rpx solid #d1d5db;
+        border-radius: 8rpx;
+        margin-right: 16rpx;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+
+        &.checked {
+          background: #10b981;
+          border-color: #10b981;
+        }
+
+        .check-mark {
+          color: #fff;
+          font-size: 24rpx;
+          font-weight: bold;
+        }
+      }
+
+      .policy-text {
+        font-size: 24rpx;
+        color: #6b7280;
+        line-height: 1.5;
+        flex: 1;
+      }
+    }
+  }
+
+  .modal-footer {
+    padding: 24rpx 30rpx;
+    padding-bottom: calc(24rpx + env(safe-area-inset-bottom));
+    border-top: 1rpx solid #f3f4f6;
+    display: flex;
+    gap: 20rpx;
+
+    .contact-btn {
+      flex: 1;
+      height: 88rpx;
+      background: #f3f4f6;
+      color: #4b5563;
+      font-size: 30rpx;
+      border-radius: 44rpx;
+      border: none;
+
+      &::after {
+        border: none;
+      }
+    }
+
+    .submit-btn {
+      flex: 2;
+      height: 88rpx;
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: #fff;
+      font-size: 30rpx;
+      font-weight: bold;
+      border-radius: 44rpx;
+      border: none;
+
+      &::after {
+        border: none;
+      }
+    }
+  }
+}

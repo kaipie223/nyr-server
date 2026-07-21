@@ -1,0 +1,53 @@
+# serverless.yml - 腾讯云 SCF 部署配置
+# 使用: serverless deploy
+
+component: scf
+name: nyrc-chat-api
+stage: prod
+
+inputs:
+  name: nyrc-chat-api
+  region: ap-guangzhou
+  runtime: Nodejs18.9
+  handler: dist/scf-handler.main
+  timeout: 60
+  memorySize: 256
+  
+  # 代码包配置 - 只上传必要文件，云端安装依赖
+  src:
+    src: ./
+    exclude:
+      - node_modules/**
+      - .git/**
+      - .husky/**
+      - "**/*.ts"
+      - "**/*.d.ts"
+      - "**/*.md"
+      - .env*
+      - tsconfig.json
+      - vercel.json
+      - serverless.yml
+      - scf_bootstrap
+      # 注意：dist/** 不排除，确保编译后的 JS 文件被上传
+  
+  # 云端安装依赖（SCF 会自动 npm install）
+  installDependency: true
+    
+  # HTTP 触发器配置
+  triggers:
+    - type: apigw
+      parameters:
+        name: nyrc-chat-api-trigger
+        protocol: https
+        netType: OUTER
+        method: POST
+        path: /chat
+        
+  # 环境变量
+  environment:
+    variables:
+      DEEPSEEK_API_KEY: ${env:DEEPSEEK_API_KEY}
+      NODE_ENV: production
+      
+  # CORS 配置
+  cors: true

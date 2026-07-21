@@ -1,0 +1,11 @@
+#!/bin/bash
+# 腾讯云 SCF 启动脚本
+
+# 切换到函数代码目录
+cd /usr/local/var/functions/ap-shanghai/lam-gjgaazpp/nry
+
+# 安装依赖
+npm install --production
+
+# 启动 Express 服务器
+npm start

@@ -4,8 +4,16 @@ export default {
     pages: [
       'pages/index/index',    // 首页
       'pages/credit/credit',  // 信用成长
+      'pages/credit/credit-detail', // 信用提升详情
       'pages/repayment/repayment', // 还款管家
-      'pages/ai/ai'           // 农智助AI
+      'pages/repayment/repay-detail', // 还款详情
+      'pages/repayment/repay-record', // 还款明细
+      'pages/loan/loan',      // 我要贷款
+      'pages/loan/product-detail', // 产品详情
+      'pages/consultant/consultant', // 咨询中心
+      'pages/login/login',       // 登录页（非tabBar）
+      'pages/privacy/privacy',   // 隐私政策
+      'pages/agreement/agreement' // 用户协议
     ],
     window: {
       backgroundTextStyle: 'light',
@@ -39,8 +47,8 @@ export default {
           selectedIconPath: 'images/replayment_selected.png'
         },
         {
-          pagePath: 'pages/ai/ai',
-          text: '农智助',
+          pagePath: 'pages/consultant/consultant',
+          text: '咨询中心',
           iconPath: 'images/ai_normal.png',
           selectedIconPath: 'images/ai_selected.png'
         }

@@ -1,0 +1,82 @@
+{
+  "C:\\Users\\kaipie\\Desktop\\NYR\\nyr 1.0.1\\nyr\\server\\serverless.yml": {
+    "versionFramework": "4.34.0",
+    "servicePath": "C:\\Users\\kaipie\\Desktop\\NYR\\nyr 1.0.1\\nyr\\server\\serverless.yml",
+    "serviceConfigFileName": "serverless.yml",
+    "service": {
+      "component": "scf",
+      "name": "nyrc-chat-api",
+      "stage": "prod",
+      "inputs": {
+        "name": "nyrc-chat-api",
+        "region": "ap-guangzhou",
+        "runtime": "Nodejs18.9",
+        "handler": "scf-handler.main",
+        "timeout": 60,
+        "memorySize": 256,
+        "src": "./",
+        "exclude": [
+          ".git",
+          ".husky",
+          "node_modules",
+          ".env*",
+          "README.md",
+          "tsconfig.json",
+          "vercel.json",
+          "serverless.yml"
+        ],
+        "triggers": [
+          {
+            "type": "apigw",
+            "parameters": {
+              "name": "nyrc-chat-api-trigger",
+              "protocol": "https",
+              "netType": "OUTER",
+              "method": "POST",
+              "path": "/chat",
+              "apiId": "${output:${stage}:${app}:api.id}"
+            }
+          }
+        ],
+        "environment": {
+          "variables": {
+            "DEEPSEEK_API_KEY": "<REDACTED>",
+            "NODE_ENV": "production"
+          }
+        },
+        "cors": true
+      }
+    },
+    "dashboard": {
+      "isEnabledForService": false,
+      "requiredAuthentication": true,
+      "orgFeaturesInUse": null,
+      "orgObservabilityIntegrations": null,
+      "serviceAppId": null,
+      "serviceProvider": null,
+      "instanceParameters": null
+    },
+    "error": {
+      "message": "Cannot resolve '${env:DEEPSEEK_API_KEY}' variable at 'inputs.environment.variables.DEEPSEEK_API_KEY'. No value is available for this variable, and no default value was provided. Please check your variable definitions or provide a default value.",
+      "stack": "Error: Cannot resolve '${env:DEEPSEEK_API_KEY}' variable at 'inputs.environment.variables.DEEPSEEK_API_KEY'. No value is available for this variable, and no default value was provided. Please check your variable definitions or provide a default value.\n    at _ResolverManager.resolve (file:///C:/Users/%E9%99%B6%E5%85%8B%E9%92%A6/.serverless/releases/4.34.0/package/dist/sf-core.js:898:32383)\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async #handlePlaceholderNode (file:///C:/Users/%E9%99%B6%E5%85%8B%E9%92%A6/.serverless/releases/4.34.0/package/dist/sf-core.js:898:30561)\n    at async file:///C:/Users/%E9%99%B6%E5%85%8B%E9%92%A6/.serverless/releases/4.34.0/package/dist/sf-core.js:898:28405\n    at async processNodeAndHandleCompletion (file:///C:/Users/%E9%99%B6%E5%85%8B%E9%92%A6/.serverless/releases/4.34.0/package/dist/sf-core.js:898:16790)",
+      "code": "MISSING_VARIABLE_RESULT"
+    },
+    "serviceRawFile": "# serverless.yml - 腾讯云 SCF 部署配置\r\n# 使用: serverless deploy\r\n\r\ncomponent: scf\r\nname: nyrc-chat-api\r\nstage: prod\r\n\r\ninputs:\r\n  name: nyrc-chat-api\r\n  region: ap-guangzhou\r\n  runtime: Nodejs18.9\r\n  handler: scf-handler.main\r\n  timeout: 60\r\n  memorySize: 256\r\n  \r\n  # 代码包配置\r\n  src: ./\r\n  exclude:\r\n    - .git\r\n    - .husky\r\n    - node_modules\r\n    - .env*\r\n    - README.md\r\n    - tsconfig.json\r\n    - vercel.json\r\n    - serverless.yml\r\n    \r\n  # HTTP 触发器配置\r\n  triggers:\r\n    - type: apigw\r\n      parameters:\r\n        name: nyrc-chat-api-trigger\r\n        protocol: https\r\n        netType: OUTER\r\n        method: POST\r\n        path: /chat\r\n        apiId: ${output:${stage}:${app}:api.id}\r\n        \r\n  # 环境变量\r\n  environment:\r\n    variables:\r\n      DEEPSEEK_API_KEY: ${env:DEEPSEEK_API_KEY}\r\n      NODE_ENV: production\r\n      \r\n  # CORS 配置\r\n  cors: true\r\n",
+    "command": [
+      "config"
+    ],
+    "options": {
+      "secretId": "<REDACTED>",
+      "secretKey": "<REDACTED>"
+    },
+    "orgId": "be14986f-fab9-4875-b494-fe155ddb89cf",
+    "orgName": "kaipie",
+    "userId": "SGpz9JlRZSPyMyf4Zp",
+    "userName": "kaipie",
+    "serviceProviderAwsCfStackId": null,
+    "serviceProviderAwsCfStackCreated": null,
+    "serviceProviderAwsCfStackUpdated": null,
+    "serviceProviderAwsCfStackStatus": null,
+    "serviceProviderAwsCfStackOutputs": null
+  }
+}

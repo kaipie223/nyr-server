@@ -1,8 +1,21 @@
 import { View, Text, Button } from '@tarojs/components';
 import React from 'react';
+import Taro from '@tarojs/taro';
 import './repayment.less';
 
 export default function Repayment() {
+  const goToPay = () => {
+    Taro.navigateTo({
+      url: '/pages/repayment/repay-detail'
+    });
+  };
+
+  const goToRecord = () => {
+    Taro.navigateTo({
+      url: '/pages/repayment/repay-record'
+    });
+  };
+
   return (
     <View className="repayment-page">
       {/* 下期应还卡片 */}
@@ -10,8 +23,8 @@ export default function Repayment() {
         <Text className="repay-label">下期应还(元)</Text>
         <Text className="repay-amount">¥120,000</Text>
         <View className="repay-btns">
-          <Button className="repay-btn pay">去还款</Button>
-          <Button className="repay-btn detail">明细</Button>
+          <Button className="repay-btn pay" onClick={goToPay}>去还款</Button>
+          <Button className="repay-btn detail" onClick={goToRecord}>明细</Button>
         </View>
       </View>
 

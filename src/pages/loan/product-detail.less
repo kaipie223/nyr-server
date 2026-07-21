@@ -1,0 +1,332 @@
+.detail-page {
+  min-height: 100vh;
+  background: #f8faf9;
+  padding-bottom: 150rpx;
+}
+
+.loading {
+  text-align: center;
+  padding: 200rpx;
+  color: #999;
+}
+
+// 头部信息
+.detail-header {
+  background: linear-gradient(135deg, #10b981, #059669);
+  padding: 40rpx 30rpx;
+  color: #fff;
+
+  .header-top {
+    display: flex;
+    align-items: center;
+    margin-bottom: 40rpx;
+
+    .bank-logo {
+      width: 100rpx;
+      height: 100rpx;
+      background: rgba(255,255,255,0.2);
+      border-radius: 20rpx;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-right: 24rpx;
+
+      .bank-text {
+        font-size: 24rpx;
+        font-weight: bold;
+        color: #fff;
+      }
+    }
+
+    .header-info {
+      flex: 1;
+
+      .name-row {
+        display: flex;
+        align-items: center;
+        gap: 16rpx;
+        margin-bottom: 8rpx;
+      }
+
+      .product-name {
+        font-size: 36rpx;
+        font-weight: bold;
+      }
+
+      .tag {
+        padding: 6rpx 16rpx;
+        border-radius: 20rpx;
+        font-size: 20rpx;
+
+        .tag-text {
+          font-weight: 500;
+        }
+      }
+
+      .bank-name {
+        font-size: 26rpx;
+        opacity: 0.9;
+      }
+    }
+  }
+
+  .key-stats {
+    background: rgba(255,255,255,0.15);
+    border-radius: 20rpx;
+    padding: 30rpx;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+
+    .stat-box {
+      text-align: center;
+      flex: 1;
+
+      .stat-value {
+        font-size: 40rpx;
+        font-weight: bold;
+        display: block;
+        margin-bottom: 8rpx;
+
+        &.highlight {
+          color: #fef08a;
+        }
+      }
+
+      .stat-label {
+        font-size: 22rpx;
+        opacity: 0.8;
+      }
+    }
+
+    .stat-divider {
+      width: 1rpx;
+      height: 60rpx;
+      background: rgba(255,255,255,0.3);
+    }
+  }
+}
+
+// 详情卡片
+.detail-card {
+  background: #fff;
+  margin: 24rpx;
+  border-radius: 20rpx;
+  padding: 30rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0,0,0,0.05);
+
+  .card-title {
+    font-size: 32rpx;
+    font-weight: 600;
+    color: #1f2937;
+    margin-bottom: 24rpx;
+    display: block;
+    position: relative;
+    padding-left: 16rpx;
+
+    &::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 6rpx;
+      height: 28rpx;
+      background: #10b981;
+      border-radius: 3rpx;
+    }
+  }
+
+  .card-desc {
+    font-size: 28rpx;
+    color: #4b5563;
+    line-height: 1.8;
+  }
+}
+
+// 申请条件
+.require-list {
+  .require-item {
+    display: flex;
+    align-items: center;
+    padding: 16rpx 0;
+    border-bottom: 1rpx solid #f3f4f6;
+
+    &:last-child {
+      border-bottom: none;
+    }
+
+    .check-icon {
+      width: 44rpx;
+      height: 44rpx;
+      background: #10b981;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-right: 20rpx;
+
+      .check-text {
+        color: #fff;
+        font-size: 22rpx;
+        font-weight: bold;
+      }
+    }
+
+    .require-text {
+      font-size: 28rpx;
+      color: #374151;
+    }
+  }
+}
+
+// 产品特点
+.feature-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24rpx;
+
+  .feature-item {
+    background: #f9fafb;
+    border-radius: 16rpx;
+    padding: 24rpx;
+    text-align: center;
+
+    .feature-title {
+      font-size: 28rpx;
+      font-weight: 600;
+      color: #1f2937;
+      display: block;
+      margin-bottom: 8rpx;
+    }
+
+    .feature-desc {
+      font-size: 22rpx;
+      color: #6b7280;
+    }
+  }
+}
+
+// 申请流程
+.process-list {
+  .process-item {
+    display: flex;
+    align-items: flex-start;
+    position: relative;
+    padding-bottom: 30rpx;
+
+    &:last-child {
+      padding-bottom: 0;
+    }
+
+    .step-num {
+      width: 60rpx;
+      height: 60rpx;
+      background: linear-gradient(135deg, #10b981, #059669);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 24rpx;
+      font-weight: bold;
+      margin-right: 20rpx;
+      flex-shrink: 0;
+    }
+
+    .step-content {
+      flex: 1;
+      padding-top: 8rpx;
+
+      .step-title {
+        font-size: 28rpx;
+        font-weight: 600;
+        color: #1f2937;
+        display: block;
+        margin-bottom: 6rpx;
+      }
+
+      .step-desc {
+        font-size: 24rpx;
+        color: #6b7280;
+      }
+    }
+
+    .step-line {
+      position: absolute;
+      left: 30rpx;
+      top: 70rpx;
+      width: 2rpx;
+      height: calc(100% - 70rpx);
+      background: #e5e7eb;
+    }
+  }
+}
+
+// 注意事项
+.notice-card {
+  background: #fef3c7;
+
+  .card-title {
+    &::before {
+      background: #f59e0b;
+    }
+  }
+
+  .notice-item {
+    display: flex;
+    align-items: flex-start;
+    padding: 12rpx 0;
+
+    .notice-dot {
+      color: #d97706;
+      font-size: 28rpx;
+      margin-right: 12rpx;
+    }
+
+    .notice-text {
+      font-size: 24rpx;
+      color: #92400e;
+      line-height: 1.6;
+      flex: 1;
+    }
+  }
+}
+
+// 申请按钮
+.apply-section {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: #fff;
+  padding: 24rpx 30rpx;
+  padding-bottom: calc(24rpx + env(safe-area-inset-bottom));
+  box-shadow: 0 -4rpx 20rpx rgba(0,0,0,0.08);
+
+  .apply-btn {
+    width: 100%;
+    height: 96rpx;
+    background: linear-gradient(135deg, #10b981, #059669);
+    color: #fff;
+    font-size: 34rpx;
+    font-weight: bold;
+    border-radius: 48rpx;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+
+    &::after {
+      border: none;
+    }
+  }
+
+  .apply-tip {
+    display: block;
+    text-align: center;
+    font-size: 22rpx;
+    color: #9ca3af;
+    margin-top: 16rpx;
+  }
+}

@@ -1,193 +1,101 @@
 .index-page {
   padding: 30rpx;
-  background: #f8faf9; // 稍微带一点点暖绿的底色，更显质感
+  background: #f5f7fa;
   min-height: 100vh;
   box-sizing: border-box;
 
   .header {
     margin-bottom: 30rpx;
-    padding-left: 10rpx; // 保持微小的呼吸感
-    
-    .welcome {
-      font-size: 28rpx;
-      font-weight: normal;
-      color: #99a2a5; // 调淡问候语颜色
-      display: block;
-      margin-bottom: 12rpx;
-    }
-    .credit-tip {
-      font-size: 40rpx;
-      font-weight: bold;
-      color: #1a222c; // 深邃且高级的黑灰色
-    }
+    .welcome { font-size: 28rpx; color: #8c9aab; display: block; margin-bottom: 8rpx; }
+    .credit-tip { font-size: 44rpx; font-weight: bold; color: #1a2332; }
   }
 
   .credit-card {
     background: #fff;
-    border-radius: 32rpx; // 圆角更圆润，符合大厂UI规范
-    padding: 50rpx 30rpx 40rpx;
+    border-radius: 24rpx;
+    padding: 40rpx 30rpx;
     text-align: center;
     margin-bottom: 30rpx;
-    box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.03); // 阴影更细腻
+    box-shadow: 0 2rpx 20rpx rgba(0, 0, 0, 0.04);
 
     .credit-circle {
       position: relative;
-      width: 300rpx;
-      height: 300rpx;
-      margin: 0 auto 40rpx;
+      width: 260rpx;
+      height: 260rpx;
+      margin: 0 auto 28rpx;
 
-      .credit-score {
-        font-size: 90rpx; // 分数加大，突出核心数据
-        font-weight: bold;
-        color: #1e293b;
+      // 灰色背景环
+      .ring-bg {
         position: absolute;
-        top: 48%;
+        width: 260rpx;
+        height: 260rpx;
+        border-radius: 50%;
+        background: #e8eef5;
+      }
+
+      // 绿色进度环（conic-gradient）
+      .ring-progress {
+        position: absolute;
+        width: 260rpx;
+        height: 260rpx;
+        border-radius: 50%;
+        // 初始透明，JS 逐步显示绿色
+        background: conic-gradient(
+          from 270deg,
+          transparent 0deg,
+          transparent 360deg
+        );
+        // mask 切出圆环效果（外圈 260rpx，内圈 232rpx）
+        mask: radial-gradient(transparent 116rpx, white 116rpx);
+        -webkit-mask: radial-gradient(transparent 116rpx, white 116rpx);
+      }
+
+      // 中心分数
+      .ring-center {
+        position: absolute;
+        top: 50%;
         left: 50%;
         transform: translate(-50%, -50%);
-        z-index: 2;
-      }
+        display: flex;
+        flex-direction: column;
+        align-items: center;
 
-      .credit-level {
-        font-size: 24rpx;
-        color: #10b981; // 变成深绿字
-        background: #e2f7eb; // 浅绿底，呼应图片
-        padding: 6rpx 24rpx;
-        border-radius: 30rpx;
-        position: absolute;
-        bottom: 50rpx;
-        left: 50%;
-        transform: translateX(-50%);
-        z-index: 2;
-        font-weight: bold;
-      }
-
-      .circle-bg {
-        width: 100%;
-        height: 100%;
-        border-radius: 50%;
-        // 调整了起始角度和渐变，模拟仪表盘的感觉
-        background: conic-gradient(from 210deg, #10b981 0deg, #10b981 260deg, #f1f3f5 260deg);
-        position: relative;
-        transform: rotate(-130deg); // 旋转让缺口留在底部
-
-        &::after {
-          content: '';
-          position: absolute;
-          width: 260rpx; // 环的粗细微调
-          height: 260rpx;
-          border-radius: 50%;
-          background: #fff;
-          top: 50%;
-          left: 50%;
-          transform: translate(-50%, -50%);
-        }
-        
-        &::before {
-          content: '农信分';
-          position: absolute;
-          font-size: 26rpx;
-          color: #94a3b8;
-          top: 60%;
-          left: 70%;
-          transform: translateX(-50%) rotate(130deg); // 把字转回来
-          z-index: 2;
-        }
+        .credit-score { font-size: 68rpx; font-weight: 800; color: #10b987; line-height: 1; }
+        .score-unit { font-size: 20rpx; color: #a0aec0; margin-top: 4rpx; }
       }
     }
 
-    .credit-rank {
-      font-size: 28rpx;
-      color: #4b5563;
-      background: #f4fbf7; // 调整为偏绿的底色，与图片一致
-      padding: 16rpx 20rpx;
-      border-radius: 16rpx;
-      margin: 0 10rpx;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      
-      // 在这里用 CSS 模拟一个绿色的盾牌小图标
-      &::before {
-        margin-right: 10rpx;
-        font-size: 32rpx;
-      }
+    .credit-level {
+      font-size: 26rpx; color: #10b987; background: #ecfdf5; padding: 10rpx 32rpx;
+      border-radius: 24rpx; font-weight: 600; margin-bottom: 18rpx;
+      display: inline-block; border: 1rpx solid #bbf7d0;
+    }
 
-      span {
-        color: #10b981;
-        font-weight: bold;
-        font-size: 32rpx;
-        margin: 0 4rpx;
-      }
+    .credit-rank { 
+      font-size: 25rpx; color: #64748b; display: block;
+      .highlight { color: #10b987; font-weight: 700; }
     }
   }
 
-  .func-list {
-    display: flex;
-    flex-direction: column;
-    gap: 20rpx; // 间距调大，减少拥挤感
-
+  .func-list { display: flex; flex-direction: column; gap: 18rpx;
     .func-item {
-      width: 100%;
-      background: #fff;
-      border-radius: 24rpx;
-      padding: 30rpx;
-      text-align: left;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      box-shadow: 0 2rpx 10rpx rgba(0, 0, 0, 0.01);
-
-      .func-left {
-        display: flex;
-        align-items: center;
-        flex: 1;
+      width: 100%; background: #fff; border-radius: 20rpx; padding: 28rpx;
+      display: flex; align-items: center; justify-content: space-between;
+      box-shadow: 0 2rpx 12rpx rgba(0,0,0,0.03);
+      
+      .func-left { display: flex; align-items: center; flex: 1; }
+      .func-icon { width: 92rpx; height: 92rpx; margin-right: 22rpx; border-radius: 18rpx;
+        display: flex; align-items: center; justify-content: center;
+        &.shield { background: linear-gradient(135deg, #dbeafe, #bfdbfe); }
+        &.loan { background: linear-gradient(135deg, #d1fae5, #a7f3d0); }
+        &.repayment { background: linear-gradient(135deg, #fef3c7, #fde68a); }
+        img { width: 42rpx; height: 42rpx; }
       }
-
-      .func-icon {
-        width: 100rpx; // 关键修改：从150rpx缩小到100rpx，视觉更精致
-        height: 100rpx;
-        margin-right: 24rpx;
-        border-radius: 20rpx;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-
-        &.shield { background: #eff6ff; } // 浅蓝
-        &.loan { background: #ecfdf5; }   // 浅绿
-        &.repayment { background: #fff7ed; } // 浅橙
-
-        img {
-          width: 48rpx;
-          height: 48rpx;
-        }
+      .func-text { flex: 1; 
+        .func-title { font-size: 30rpx; font-weight: 600; color: #1f2937; display: block; margin-bottom: 6rpx; }
+        .func-desc { font-size: 23rpx; color: #9ca3af; }
       }
-
-      .func-text {
-        flex: 1;
-      }
-
-      .func-title {
-        font-size: 32rpx;
-        font-weight: bold;
-        display: block;
-        margin-bottom: 8rpx;
-        color: #1f2937;
-      }
-
-      .func-desc {
-        font-size: 24rpx;
-        color: #9ca3af;
-      }
-
-      // 关键修改：把原来的content:'>'改成了纯CSS画出的右箭头，保证居中且精致
-      .func-arrow {
-        width: 14rpx;
-        height: 14rpx;
-        border-top: 4rpx solid #d1d5db;
-        border-right: 4rpx solid #d1d5db;
-        transform: rotate(45deg);
-        margin-left: 20rpx;
-      }
+      .func-arrow { width: 11rpx; height: 11rpx; border-top: 3rpx solid #cbd5e1; border-right: 3rpx solid #cbd5e1; transform: rotate(45deg); margin-left: 16rpx; }
     }
   }
 }

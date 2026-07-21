@@ -1,9 +1,16 @@
 import { View, Text, Image } from '@tarojs/components';
 import React from 'react';
+import Taro from '@tarojs/taro';
 import './credit.less';
 
 
 export default function Credit() {
+  const handleViewDetail = () => {
+    Taro.navigateTo({
+      url: '/pages/credit/credit-detail'
+    });
+  };
+
   return (
     <View className="credit-page">
       <View className="page-title">信用趋势</View>
@@ -17,7 +24,7 @@ export default function Credit() {
         />
         <View className="score-rise">
           <Text className="score-text">本月提升 10 分</Text>
-          <Text className="detail-btn">查看详情</Text>
+          <Text className="detail-btn" onClick={handleViewDetail}>查看详情</Text>
         </View>
       </View>
       <View className="tips-card">

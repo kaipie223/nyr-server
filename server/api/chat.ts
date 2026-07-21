@@ -41,10 +41,14 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
 
     // 检查 API 响应状态
     if (!response.ok) {
-      const errorData = await response.json().catch(() => ({}));
+      const errorData = await response.json().catch(() => ({})) as {
+        error?: { message?: string }
+      };
       console.error('DeepSeek API Error:', response.status, errorData);
       return res.status(response.status).json({
-        error: errorData.error?.message || 'API request failed'
+        error: typeof errorData === 'object' && errorData !== null && 'error' in (errorData as any)
+  ? (errorData as { error?: { message?: string } }).error?.message || 'API request failed'
+  : 'API request failed'
       });
     }
 
